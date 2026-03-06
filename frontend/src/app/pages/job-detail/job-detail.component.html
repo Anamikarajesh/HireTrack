@@ -1,0 +1,115 @@
+<div class="job-detail" *ngIf="job">
+    <a class="back-link" routerLink="/tracker"><mat-icon>arrow_back</mat-icon> Back to Tracker</a>
+
+    <!-- Job Info Card -->
+    <div class="info-card">
+        <div class="info-header">
+            <div>
+                <h2 class="company">{{ job.company }}</h2>
+                <p class="role">{{ job.role }}</p>
+            </div>
+            <div class="header-actions">
+                <span class="status-badge" [style.background]="getStatusColor(job.status) + '22'"
+                    [style.color]="getStatusColor(job.status)">
+                    {{ job.status | titlecase }}
+                </span>
+                <button mat-icon-button (click)="startEdit()" *ngIf="!editing"><mat-icon>edit</mat-icon></button>
+                <button mat-icon-button class="delete-btn" (click)="deleteJob()"><mat-icon>delete</mat-icon></button>
+            </div>
+        </div>
+
+        <!-- View Mode -->
+        <div class="info-grid" *ngIf="!editing">
+            <div class="info-item" *ngIf="job.location">
+                <mat-icon>location_on</mat-icon>
+                <div><span class="label">Location</span><span class="value">{{ job.location }}</span></div>
+            </div>
+            <div class="info-item" *ngIf="job.source">
+                <mat-icon>link</mat-icon>
+                <div><span class="label">Source</span><span class="value">{{ job.source }}</span></div>
+            </div>
+            <div class="info-item" *ngIf="job.salary_range">
+                <mat-icon>payments</mat-icon>
+                <div><span class="label">Salary</span><span class="value">{{ job.salary_range }}</span></div>
+            </div>
+            <div class="info-item" *ngIf="job.deadline">
+                <mat-icon>event</mat-icon>
+                <div><span class="label">Deadline</span><span class="value">{{ job.deadline }}</span></div>
+            </div>
+        </div>
+
+        <!-- Edit Mode -->
+        <div class="edit-form" *ngIf="editing">
+            <div class="edit-grid">
+                <input [(ngModel)]="editData.company" placeholder="Company" />
+                <input [(ngModel)]="editData.role" placeholder="Role" />
+                <input [(ngModel)]="editData.location" placeholder="Location" />
+                <input [(ngModel)]="editData.salary_range" placeholder="Salary Range" />
+                <input [(ngModel)]="editData.jd_url" placeholder="Job URL" />
+                <input [(ngModel)]="editData.deadline" placeholder="Deadline (YYYY-MM-DD)" />
+            </div>
+            <textarea [(ngModel)]="editData.notes" placeholder="Notes..." rows="3"></textarea>
+            <div class="edit-actions">
+                <button mat-raised-button class="save-btn" (click)="saveEdit()">Save</button>
+                <button mat-button (click)="editing = false" style="color: #aaa">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="notes-section" *ngIf="!editing && job.notes">
+            <h4><mat-icon>notes</mat-icon> Notes</h4>
+            <p>{{ job.notes }}</p>
+        </div>
+
+        <!-- Status Buttons -->
+        <div class="status-bar">
+            <span class="status-label">Move to:</span>
+            <button *ngFor="let s of statuses" class="status-btn" [class.active]="job.status === s"
+                [style.borderColor]="getStatusColor(s)" (click)="changeStatus(s)">
+                {{ s | titlecase }}
+            </button>
+        </div>
+    </div>
+
+    <!-- Interview Timeline -->
+    <div class="interview-section">
+        <div class="section-header">
+            <h3><mat-icon>groups</mat-icon> Interview Timeline</h3>
+            <button mat-raised-button class="add-interview-btn" (click)="showInterviewForm = !showInterviewForm">
+                <mat-icon>add</mat-icon> Add Round
+            </button>
+        </div>
+
+        <div class="interview-form" *ngIf="showInterviewForm">
+            <input [(ngModel)]="newInterview.round_name" placeholder="Round Name (e.g. Phone Screen)" />
+            <input [(ngModel)]="newInterview.date" placeholder="Date (YYYY-MM-DD)" />
+            <input [(ngModel)]="newInterview.interviewer" placeholder="Interviewer" />
+            <select [(ngModel)]="newInterview.outcome">
+                <option value="pending">Pending</option>
+                <option value="passed">Passed</option>
+                <option value="failed">Failed</option>
+            </select>
+            <textarea [(ngModel)]="newInterview.prep_notes" placeholder="Prep notes..." rows="2"></textarea>
+            <button mat-raised-button class="save-btn" (click)="addInterview()">Save Round</button>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item" *ngFor="let iv of interviews; let i = index">
+                <div class="timeline-dot" [class]="iv.outcome || 'pending'">
+                    <mat-icon>{{ getOutcomeIcon(iv.outcome || 'pending') }}</mat-icon>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <span class="round-name">{{ iv.round_name }}</span>
+                        <span class="round-date" *ngIf="iv.date">{{ iv.date }}</span>
+                    </div>
+                    <p class="interviewer" *ngIf="iv.interviewer">with {{ iv.interviewer }}</p>
+                    <p class="prep-notes" *ngIf="iv.prep_notes">{{ iv.prep_notes }}</p>
+                </div>
+            </div>
+            <div class="no-interviews" *ngIf="interviews.length === 0">
+                No interview rounds logged yet.
+            </div>
+        </div>
+    </div>
+</div>

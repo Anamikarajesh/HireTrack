@@ -1,0 +1,307 @@
+.tracker {
+    padding: 24px 32px;
+}
+
+.tracker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.add-btn {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+    color: white !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+}
+
+.add-form {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.form-row .form-field {
+    flex: 1;
+    min-width: 150px;
+}
+
+.form-row input,
+.form-row select {
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: white;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.form-row input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.form-row select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.form-row select option {
+    background: #1e1b4b;
+}
+
+.save-btn {
+    background: #22c55e !important;
+    color: white !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    align-items: center;
+    gap: 4px;
+}
+
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    min-height: calc(100vh - 200px);
+}
+
+.kanban-column {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.column-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.col-icon {
+    color: #818cf8;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+.col-title {
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.col-count {
+    margin-left: auto;
+    background: rgba(129, 140, 248, 0.15);
+    color: #818cf8;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.column-body {
+    flex: 1;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 100px;
+}
+
+.job-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 14px;
+    cursor: grab;
+    transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s;
+    text-decoration: none;
+}
+
+.job-card:hover {
+    transform: translateY(-1px);
+    border-color: rgba(129, 140, 248, 0.3);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.job-card:active {
+    cursor: grabbing;
+}
+
+.cdk-drag-preview {
+    background: rgba(30, 27, 75, 0.95) !important;
+    border: 1px solid #818cf8 !important;
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+}
+
+.cdk-drag-placeholder {
+    background: rgba(129, 140, 248, 0.08);
+    border: 2px dashed rgba(129, 140, 248, 0.3);
+    border-radius: 10px;
+}
+
+.cdk-drag-animating {
+    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.card-company {
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.card-delete {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    color: rgba(255, 255, 255, 0.2);
+    transition: color 0.2s;
+}
+
+.card-delete:hover {
+    color: #f87171;
+}
+
+.card-delete mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.card-role {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 4px;
+}
+
+.card-meta {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.card-location,
+.card-source {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.75rem;
+}
+
+.card-location mat-icon,
+.card-source mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+.card-deadline {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    padding: 4px 8px;
+    background: rgba(251, 191, 36, 0.1);
+    color: #fbbf24;
+    border-radius: 6px;
+    font-size: 0.75rem;
+}
+
+.card-deadline.urgent {
+    background: rgba(248, 113, 113, 0.1);
+    color: #f87171;
+}
+
+.card-deadline mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+.empty-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    color: rgba(255, 255, 255, 0.15);
+    gap: 4px;
+}
+
+.empty-col mat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+}
+
+.empty-col span {
+    font-size: 0.8rem;
+}
+
+@media (max-width: 1024px) {
+    .kanban-board {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+}

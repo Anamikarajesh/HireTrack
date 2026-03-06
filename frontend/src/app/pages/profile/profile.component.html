@@ -1,0 +1,85 @@
+<div class="profile-page">
+    <h2 class="page-title">Your Profile</h2>
+    <p class="page-subtitle">These preferences power AI job discovery</p>
+
+    <div class="profile-card" *ngIf="!loading">
+
+        <!-- Skills -->
+        <div class="section">
+            <h3><mat-icon>code</mat-icon> Skills</h3>
+            <div class="chips">
+                <span class="chip" *ngFor="let s of profile.skills">
+                    {{ s }}
+                    <mat-icon class="chip-remove" (click)="removeItem(profile.skills, s)">close</mat-icon>
+                </span>
+            </div>
+            <div class="add-row">
+                <input [(ngModel)]="newSkill" placeholder="Add a skill (e.g. Python, Angular)"
+                    (keydown.enter)="addItem(profile.skills, newSkill, 'newSkill')" />
+                <button (click)="addItem(profile.skills, newSkill, 'newSkill')"><mat-icon>add</mat-icon></button>
+            </div>
+        </div>
+
+        <!-- Preferred Roles -->
+        <div class="section">
+            <h3><mat-icon>work</mat-icon> Preferred Roles</h3>
+            <div class="chips">
+                <span class="chip purple" *ngFor="let r of profile.preferred_roles">
+                    {{ r }}
+                    <mat-icon class="chip-remove" (click)="removeItem(profile.preferred_roles, r)">close</mat-icon>
+                </span>
+            </div>
+            <div class="add-row">
+                <input [(ngModel)]="newRole" placeholder="Add a role (e.g. SWE Intern)"
+                    (keydown.enter)="addItem(profile.preferred_roles, newRole, 'newRole')" />
+                <button (click)="addItem(profile.preferred_roles, newRole, 'newRole')"><mat-icon>add</mat-icon></button>
+            </div>
+        </div>
+
+        <!-- Locations -->
+        <div class="section">
+            <h3><mat-icon>location_on</mat-icon> Preferred Locations</h3>
+            <div class="chips">
+                <span class="chip green" *ngFor="let l of profile.locations">
+                    {{ l }}
+                    <mat-icon class="chip-remove" (click)="removeItem(profile.locations, l)">close</mat-icon>
+                </span>
+            </div>
+            <div class="add-row">
+                <input [(ngModel)]="newLocation" placeholder="Add a location (e.g. Remote, NYC)"
+                    (keydown.enter)="addItem(profile.locations, newLocation, 'newLocation')" />
+                <button
+                    (click)="addItem(profile.locations, newLocation, 'newLocation')"><mat-icon>add</mat-icon></button>
+            </div>
+        </div>
+
+        <!-- Experience Level -->
+        <div class="section">
+            <h3><mat-icon>school</mat-icon> Experience Level</h3>
+            <div class="level-btns">
+                <button *ngFor="let level of ['entry', 'mid', 'senior']"
+                    [class.active]="profile.experience_level === level" (click)="profile.experience_level = level">
+                    {{ level | titlecase }}
+                </button>
+            </div>
+        </div>
+
+        <!-- Salary -->
+        <div class="section">
+            <h3><mat-icon>payments</mat-icon> Minimum Salary</h3>
+            <input type="number" [(ngModel)]="profile.min_salary" placeholder="e.g. 60000" class="salary-input" />
+        </div>
+
+        <!-- Resume Summary -->
+        <div class="section">
+            <h3><mat-icon>description</mat-icon> Resume Summary</h3>
+            <textarea [(ngModel)]="profile.resume_summary" placeholder="Brief summary of your experience..." rows="4"
+                class="summary-input"></textarea>
+        </div>
+
+        <button class="save-btn" (click)="save()" [disabled]="saving">
+            <mat-icon>{{ saving ? 'hourglass_empty' : 'save' }}</mat-icon>
+            {{ saving ? 'Saving...' : 'Save Profile' }}
+        </button>
+    </div>
+</div>

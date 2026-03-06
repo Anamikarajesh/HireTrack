@@ -1,0 +1,342 @@
+.job-detail {
+    padding: 24px 32px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.back-link {
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.back-link:hover {
+    color: #818cf8;
+}
+
+.info-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.company {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.role {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1rem;
+    margin: 4px 0 0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-actions button {
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.delete-btn:hover {
+    color: #f87171 !important;
+}
+
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-item mat-icon {
+    color: #818cf8;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+.info-item .label {
+    display: block;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.75rem;
+}
+
+.info-item .value {
+    display: block;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.edit-form input,
+.edit-form textarea,
+.interview-form input,
+.interview-form textarea,
+.interview-form select {
+    width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: white;
+    font-size: 0.9rem;
+    outline: none;
+    font-family: inherit;
+}
+
+.edit-form input::placeholder,
+.edit-form textarea::placeholder,
+.interview-form input::placeholder,
+.interview-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.edit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.edit-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.save-btn {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+    color: white !important;
+    border-radius: 8px !important;
+}
+
+.notes-section {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.notes-section h4 {
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.95rem;
+    margin: 0 0 8px;
+}
+
+.notes-section p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.status-label {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+    margin-right: 4px;
+}
+
+.status-btn {
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+
+.status-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.status-btn.active {
+    background: rgba(129, 140, 248, 0.15);
+    color: #818cf8;
+    border-color: #818cf8;
+}
+
+.interview-section {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h3 {
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.add-interview-btn {
+    background: rgba(129, 140, 248, 0.15) !important;
+    color: #818cf8 !important;
+    border-radius: 8px !important;
+}
+
+.interview-form {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.interview-form select {
+    appearance: none;
+}
+
+.interview-form select option {
+    background: #1e1b4b;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 32px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -32px;
+    top: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timeline-dot mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.timeline-dot.pending {
+    background: rgba(251, 191, 36, 0.15);
+    color: #fbbf24;
+}
+
+.timeline-dot.passed {
+    background: rgba(74, 222, 128, 0.15);
+    color: #4ade80;
+}
+
+.timeline-dot.failed {
+    background: rgba(248, 113, 113, 0.15);
+    color: #f87171;
+}
+
+.timeline-content {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.round-name {
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.round-date {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.8rem;
+}
+
+.interviewer {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+    margin: 4px 0 0;
+}
+
+.prep-notes {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+    margin: 6px 0 0;
+    font-style: italic;
+}
+
+.no-interviews {
+    color: rgba(255, 255, 255, 0.3);
+    text-align: center;
+    padding: 24px;
+}

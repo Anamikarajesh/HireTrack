@@ -1,0 +1,238 @@
+.discover {
+    padding: 24px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.discover-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.page-title {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.9rem;
+    margin: 4px 0 0;
+}
+
+.search-btn {
+    background: linear-gradient(135deg, #8b5cf6, #6366f1) !important;
+    color: white !important;
+    border-radius: 10px !important;
+    padding: 10px 24px !important;
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s;
+}
+
+.search-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.search-progress {
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+}
+
+.discover-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 20px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.discover-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(129, 140, 248, 0.3);
+}
+
+.discover-card.dismissed {
+    opacity: 0.4;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.card-company {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.card-role {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin: 4px 0 0;
+}
+
+.card-location {
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 6px;
+}
+
+.card-location mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+.match-score {
+    text-align: center;
+}
+
+.score-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    display: block;
+}
+
+.score-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+}
+
+.match-reason {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 14px 0;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.url-link {
+    color: #818cf8;
+    font-size: 0.85rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.url-link:hover {
+    text-decoration: underline;
+}
+
+.url-link mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.action-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.save-btn {
+    background: rgba(74, 222, 128, 0.12);
+    color: #4ade80;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+}
+
+.save-btn:hover {
+    background: rgba(74, 222, 128, 0.2);
+}
+
+.save-btn mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.dismiss-btn {
+    background: rgba(248, 113, 113, 0.1);
+    color: #f87171;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.dismiss-btn:hover {
+    background: rgba(248, 113, 113, 0.2);
+}
+
+.dismiss-btn mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.dismissed-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.85rem;
+    margin-top: 12px;
+}
+
+.empty-state,
+.initial-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.empty-state mat-icon,
+.initial-state mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: rgba(129, 140, 248, 0.3);
+}
+
+.empty-state h3,
+.initial-state h3 {
+    color: rgba(255, 255, 255, 0.5);
+    margin: 16px 0 8px;
+}
+
+.empty-state p,
+.initial-state p {
+    font-size: 0.9rem;
+}

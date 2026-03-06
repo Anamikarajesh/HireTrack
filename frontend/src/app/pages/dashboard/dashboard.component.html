@@ -1,0 +1,78 @@
+<div class="dashboard">
+    <h2 class="page-title">Dashboard</h2>
+
+    <div class="stats-grid" *ngIf="stats">
+        <div class="stat-card">
+            <div class="stat-icon blue"><mat-icon>work</mat-icon></div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.total_jobs }}</span>
+                <span class="stat-label">Total Jobs</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon purple"><mat-icon>trending_up</mat-icon></div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.response_rate }}%</span>
+                <span class="stat-label">Response Rate</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green"><mat-icon>groups</mat-icon></div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.total_interviews }}</span>
+                <span class="stat-label">Interviews</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon amber"><mat-icon>star</mat-icon></div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.status_breakdown['offer'] || 0 }}</span>
+                <span class="stat-label">Offers</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="charts-row" *ngIf="stats">
+        <div class="chart-card">
+            <h3>Status Breakdown</h3>
+            <canvas #statusChart></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>Source Breakdown</h3>
+            <canvas #sourceChart></canvas>
+        </div>
+    </div>
+
+    <div class="deadlines-card" *ngIf="stats && stats.upcoming_deadlines.length > 0">
+        <h3><mat-icon>schedule</mat-icon> Upcoming Deadlines</h3>
+        <div class="deadline-list">
+            <div class="deadline-item" *ngFor="let d of stats.upcoming_deadlines" [class]="getUrgencyClass(d.deadline)">
+                <div class="deadline-info">
+                    <span class="deadline-company">{{ d.company }}</span>
+                    <span class="deadline-role">{{ d.role }}</span>
+                </div>
+                <div class="deadline-days">
+                    <span class="days-count">{{ getDaysUntil(d.deadline) }}</span>
+                    <span class="days-label">days left</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="quick-actions" *ngIf="stats">
+        <button mat-raised-button class="action-btn primary" routerLink="/tracker">
+            <mat-icon>view_kanban</mat-icon> Open Tracker
+        </button>
+        <button mat-raised-button class="action-btn secondary" routerLink="/discover">
+            <mat-icon>auto_awesome</mat-icon> Discover Jobs
+        </button>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">
+        <mat-icon class="spin">hourglass_empty</mat-icon>
+        <p>Loading dashboard...</p>
+    </div>
+</div>

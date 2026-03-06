@@ -1,0 +1,50 @@
+<div class="login-container">
+  <div class="login-bg"></div>
+  <div class="login-card-wrapper">
+    <div class="brand">
+      <mat-icon class="brand-icon">work</mat-icon>
+      <h1>HireTrack</h1>
+      <p>AI-Powered Job Application Tracker</p>
+    </div>
+
+    <mat-card class="login-card">
+      <mat-card-content>
+        <div class="tab-header">
+          <button [class.active]="isLogin" (click)="isLogin = true">Sign In</button>
+          <button [class.active]="!isLogin" (click)="isLogin = false">Sign Up</button>
+        </div>
+
+        <form (ngSubmit)="submit()" class="login-form">
+          <div class="form-field" *ngIf="!isLogin">
+            <mat-icon class="field-icon">person</mat-icon>
+            <input matInput [(ngModel)]="name" name="name" placeholder="Full Name" />
+          </div>
+
+          <div class="form-field">
+            <mat-icon class="field-icon">email</mat-icon>
+            <input matInput [(ngModel)]="email" name="email" type="email" placeholder="Email Address" />
+          </div>
+
+          <div class="form-field">
+            <mat-icon class="field-icon">lock</mat-icon>
+            <input matInput [(ngModel)]="password" name="password"
+                   [type]="showPassword ? 'text' : 'password'" placeholder="Password" />
+            <mat-icon class="toggle-password" (click)="showPassword = !showPassword">
+              {{ showPassword ? 'visibility_off' : 'visibility' }}
+            </mat-icon>
+          </div>
+
+          <button mat-raised-button class="submit-btn" type="submit" [disabled]="loading">
+            <span *ngIf="!loading">{{ isLogin ? 'Sign In' : 'Create Account' }}</span>
+            <span *ngIf="loading">Loading...</span>
+          </button>
+        </form>
+
+        <p class="switch-text">
+          {{ isLogin ? "Don't have an account?" : 'Already have an account?' }}
+          <a (click)="toggleMode()">{{ isLogin ? 'Sign Up' : 'Sign In' }}</a>
+        </p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

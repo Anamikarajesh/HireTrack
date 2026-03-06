@@ -1,0 +1,64 @@
+<div class="discover">
+    <div class="discover-header">
+        <div>
+            <h2 class="page-title">AI Job Discovery</h2>
+            <p class="subtitle">Powered by Claude — finds jobs matching your profile</p>
+        </div>
+        <button mat-raised-button class="search-btn" (click)="search()" [disabled]="loading">
+            <mat-icon>{{ loading ? 'hourglass_empty' : 'auto_awesome' }}</mat-icon>
+            {{ loading ? 'Searching...' : 'Find Jobs' }}
+        </button>
+    </div>
+
+    <mat-progress-bar *ngIf="loading" mode="indeterminate" class="search-progress"></mat-progress-bar>
+
+    <div class="results-grid" *ngIf="jobs.length > 0">
+        <div class="discover-card" *ngFor="let job of jobs" [class.dismissed]="job.dismissed">
+            <div class="card-top">
+                <div class="card-info">
+                    <h3 class="card-company">{{ job.company }}</h3>
+                    <p class="card-role">{{ job.role }}</p>
+                    <p class="card-location" *ngIf="job.location">
+                        <mat-icon>location_on</mat-icon> {{ job.location }}
+                    </p>
+                </div>
+                <div class="match-score" [style.color]="getScoreColor(job.match_score || 0)">
+                    <span class="score-value">{{ job.match_score }}</span>
+                    <span class="score-label">match</span>
+                </div>
+            </div>
+
+            <p class="match-reason" *ngIf="job.match_reason">{{ job.match_reason }}</p>
+
+            <div class="card-actions" *ngIf="!job.dismissed">
+                <a class="url-link" [href]="job.url" target="_blank" *ngIf="job.url">
+                    <mat-icon>open_in_new</mat-icon> View Listing
+                </a>
+                <div class="action-btns">
+                    <button class="save-btn" (click)="saveJob(job)">
+                        <mat-icon>add</mat-icon> Save to Tracker
+                    </button>
+                    <button class="dismiss-btn" (click)="dismissJob(job)">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </div>
+            </div>
+
+            <div class="dismissed-label" *ngIf="job.dismissed">
+                <mat-icon>check</mat-icon> Processed
+            </div>
+        </div>
+    </div>
+
+    <div class="empty-state" *ngIf="!loading && searched && jobs.length === 0">
+        <mat-icon>search_off</mat-icon>
+        <h3>No jobs found</h3>
+        <p>Make sure your profile is set up with skills and preferences</p>
+    </div>
+
+    <div class="initial-state" *ngIf="!searched && !loading">
+        <mat-icon>auto_awesome</mat-icon>
+        <h3>Ready to discover?</h3>
+        <p>Click "Find Jobs" to search for positions matching your profile</p>
+    </div>
+</div>
